@@ -1,0 +1,28 @@
+# Secrets et variables locales
+.env*
+!.env.example
+
+# Environnement Python
+.venv/
+venv/
+
+# Cache et outils Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Fichiers temporaires et journaux
+*.log
+*.tmp
+*.part
+*.crdownload
+
+# Corpus local et index RAG générés
+/ai-data/documents/
+/rag/documents/
+/rag/embeddings/*
+!/rag/embeddings/.gitkeep
+/rag/vector_db/

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import {
   Sprout, House, Leaf, TriangleAlert, Bot, UsersRound, MessageSquareText,
-  Lightbulb, BookOpen, UserRound, Settings, Menu, X, ArrowUpRight, ChevronRight
+  Lightbulb, BookOpen, UserRound, Menu, X, ArrowUpRight, ChevronRight
 } from "lucide-react";
 import { agrilinkImages } from "../../constants/images";
 import { api } from "../../services/api";
@@ -21,7 +21,6 @@ const farmerLinks = [
 const expertLinks = [
   { label: "Home", to: "/expert", Icon: House, end: true },
   { label: "Requests", to: "/expert/requests", Icon: ClipboardIcon },
-  { label: "Problems", to: "/expert/problems", Icon: TriangleAlert },
   { label: "Consultations", to: "/expert/consultations", Icon: MessageSquareText },
   { label: "AI Assistant", to: "/expert/ai", Icon: Bot },
   { label: "Recommendations", to: "/expert/recommendations", Icon: Lightbulb },
@@ -84,7 +83,6 @@ export default function Sidebar({ role }) {
         <div className="sidebar-bottom">
           <div className="sidebar-divider" />
           <NavLink to={`${base}/profile`} onClick={() => setOpen(false)} className="nav-link"><UserRound size={19} /><span>Profile</span></NavLink>
-          <NavLink to={`${base}/settings`} onClick={() => setOpen(false)} className="nav-link"><Settings size={19} /><span>Settings</span></NavLink>
           <div className="sidebar-promo">
             <img src={agrilinkImages.wheat} alt="" />
             <div className="promo-shade" />

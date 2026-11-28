@@ -51,7 +51,6 @@ function Overview({ role }) {
     : [
       { label: "Pending requests", value: data.pendingRequests, Icon: UsersRound, note: "Awaiting your response" },
       { label: "Active consultations", value: data.activeConsultations, Icon: MessageSquareText, tone: "violet", note: `${data.helpedFarmers} farmers helped` },
-      { label: "Problems to analyze", value: data.problemsToAnalyze, Icon: TriangleAlert, tone: "amber", note: "Assigned to your account" },
       { label: "Recommendations", value: data.recommendationsCreated, Icon: Leaf, note: "Created by you" }
     ]);
 

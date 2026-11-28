@@ -66,3 +66,41 @@ server/
 The farmer and expert workspaces share their layout and reusable pages. The AI widget is mounted outside the route tree so its conversation remains open while navigating. Replace the mock records in `client/src/data/mockData.js` with service calls as API resources are added.
 
 The API currently includes a health check and JWT-protected crop list/create routes. Authentication is intentionally mocked in the frontend until login and token-issuing endpoints are implemented.
+
+## Run the AI integration
+
+The React application calls Express, and Express forwards authenticated AI requests to the FastAPI RAG service.
+
+1. Create `ai/.env` from `ai/.env.example` and set `GEMINI_API_KEY`.
+2. Install the Python dependencies:
+
+   ```powershell
+   python -m venv ai\.venv
+   ai\.venv\Scripts\Activate.ps1
+   pip install -r ai\requirements.txt
+   ```
+
+3. Start the existing FastAPI service:
+
+   ```powershell
+   cd ai
+   uvicorn api.main:app --host 127.0.0.1 --port 8000
+   ```
+
+4. Start MongoDB-backed Express and React:
+
+   ```powershell
+   npm install
+   npm run dev
+   ```
+
+The AI endpoints are protected by JWT and derive the user role from MongoDB:
+
+- `POST /api/farmer/agent/chat`
+- `GET /api/farmer/agent/conversations`
+- `GET /api/farmer/agent/conversations/:conversationId`
+- `DELETE /api/farmer/agent/conversations/:conversationId`
+- `POST /api/expert/agent/chat`
+- `GET /api/expert/agent/conversations`
+- `GET /api/expert/agent/conversations/:conversationId`
+- `DELETE /api/expert/agent/conversations/:conversationId`

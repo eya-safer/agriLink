@@ -11,6 +11,9 @@ import CropsPage from "./pages/farmer/CropsPage";
 import ProblemsPage from "./pages/farmer/ProblemsPage";
 import ExpertsPage from "./pages/farmer/ExpertsPage";
 import ConsultationsPage from "./pages/farmer/ConsultationsPage";
+import FarmerRecommendationsPage from "./pages/farmer/RecommendationsPage";
+import ExpertConsultationsPage from "./pages/expert/ConsultationsPage";
+import ExpertRecommendationsPage from "./pages/expert/RecommendationsPage";
 import ProfilePage from "./pages/shared/ProfilePage";
 import AIChatWidget from "./components/ai/AIChatWidget";
 import { api } from "./services/api";
@@ -94,16 +97,21 @@ export default function App() {
               <Route path="/farmer/problems" element={<ProblemsPage />} />
               <Route path="/farmer/experts" element={<ExpertsPage />} />
               <Route path="/farmer/consultations" element={<ConsultationsPage />} />
+              <Route path="/farmer/recommendations" element={<FarmerRecommendationsPage />} />
               <Route path="/farmer/profile" element={<ProfilePage role="farmer" />} />
-              <Route path="/farmer/settings" element={<ProfilePage role="farmer" />} />
+              <Route path="/farmer/settings" element={<Navigate to="/farmer/profile" replace />} />
               <Route path="/farmer/*" element={<FeaturePage role="farmer" />} />
             </Route>
           </Route>
           <Route element={<RequireRole role="expert" />}>
             <Route element={<WorkspaceLayout role="expert" />}>
               <Route path="/expert" element={<RoleHome role="expert" />} />
+              <Route path="/expert/consultations" element={<ExpertConsultationsPage />} />
+              <Route path="/expert/recommendations" element={<ExpertRecommendationsPage />} />
+              <Route path="/expert/problems" element={<Navigate to="/expert" replace />} />
+              <Route path="/expert/problems/*" element={<Navigate to="/expert" replace />} />
               <Route path="/expert/profile" element={<ProfilePage role="expert" />} />
-              <Route path="/expert/settings" element={<ProfilePage role="expert" />} />
+              <Route path="/expert/settings" element={<Navigate to="/expert/profile" replace />} />
               <Route path="/expert/*" element={<FeaturePage role="expert" />} />
             </Route>
           </Route>

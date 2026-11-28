@@ -225,12 +225,16 @@ tbody tr:last-child td { border-bottom: 0; }
 .empty-state b { color: #34443a; font-size: 12px; }
 .empty-state span { color: #8b938d; font-size: 10px; }
 .resource-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.resource-card { overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.resource-card { width: 100%; overflow: hidden; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: transform .2s, box-shadow .2s; }
 .resource-card .content-card-image { height: 155px; }
 .resource-category { display: flex; align-items: center; gap: 5px; margin-bottom: 8px; color: #59835b; font-size: 8px; font-weight: 800; }
 .resource-card h3 { min-height: 39px; line-height: 1.5; }
 .resource-card .card-meta { margin-top: 15px; }
-.resource-card .text-link { padding: 0; font-size: 8px; }
+.resource-detail { margin-bottom: 14px; padding: 18px 20px; }
+.resource-detail-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.resource-detail-heading h2 { margin: 0; color: #2d3b30; font-size: 16px; }
+.resource-detail-heading .resource-category { margin-bottom: 6px; }
+.resource-detail > p { margin: 12px 0 0; color: #69766c; font-size: 10px; line-height: 1.7; }
 .recommendation-card { display: flex; align-items: center; gap: 15px; padding: 17px; }
 .recommendation-index { width: 34px; height: 34px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid #e6ece5; border-radius: 10px; color: #77847a; font-size: 10px; font-weight: 800; }
 .recommendation-index.active { border-color: #dcebd8; color: #45804c; background: #eef6ec; }
@@ -238,11 +242,16 @@ tbody tr:last-child td { border-bottom: 0; }
 .recommendation-copy > span { color: #639065; font-size: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; }
 .recommendation-copy h3 { margin: 5px 0; font-size: 11px; }
 .recommendation-copy p { margin: 0; color: #7b867d; font-size: 9px; line-height: 1.6; }
+.recommendation-details { margin-top: 9px; color: #647166; font-size: 9px; line-height: 1.6; }
+.recommendation-details ol, .recommendation-details ul { margin: 4px 0 0; padding-left: 18px; }
+.farmer-recommendation-card { align-items: flex-start; }
 .consultation-card { gap: 16px; }
 .consultation-person { flex: 1; display: flex; align-items: center; gap: 10px; }
 .consultation-person > img { width: 38px; height: 38px; object-fit: cover; border-radius: 50%; }
 .consultation-person h3 { font-size: 10px; }
 .consultation-person p { margin: 4px 0 0; color: #89928b; font-size: 8px; }
+.consultation-description { max-width: 430px; line-height: 1.5; }
+.consultation-avatar { display: grid; place-items: center; color: #5f8c5e; background: #edf5e9; }
 .consultation-card > span:not(.status-badge) { display: flex; align-items: center; gap: 5px; color: #7f8981; font-size: 8px; }
 .ai-page-card { min-height: 310px; display: flex; align-items: center; gap: 32px; padding: 32px 38px; overflow: hidden; border: 1px solid #e6ede5; border-radius: 18px; background: radial-gradient(circle at 5% 90%,#edf6ec,transparent 34%),linear-gradient(120deg,#fff,#f8fbf7); }
 .ai-orb { width: 205px; height: 205px; display: grid; flex: 0 0 auto; place-items: center; overflow: hidden; border: 1px solid #e5eee1; border-radius: 50%; background: #edf5e9; box-shadow: 0 0 0 13px rgba(234,243,232,.5); }
@@ -307,6 +316,8 @@ tbody tr:last-child td { border-bottom: 0; }
 .message-bubble small { display: block; margin-top: 4px; color: #a2aaa3; text-align: right; font-size: 7px; }
 .chat-message.user .message-bubble { border-color: #2c6840; border-radius: 13px 13px 4px 13px; color: white; background: #2c6840; }
 .chat-message.user .message-bubble small { color: rgba(255,255,255,.62); }
+ .message-bubble.message-error { border-color: #d7a7a0; color: #8a3d35; background: #fff7f5; }
+ .chat-sources { display: grid; gap: 3px; margin-top: 7px; padding-top: 6px; border-top: 1px solid #edf0ec; color: #60705f; font-size: 7.5px; }
 .suggestion-list { display: grid; gap: 7px; margin: 0 0 7px 31px; }
 .suggestion-list button { display: flex; align-items: center; gap: 7px; padding: 8px 9px; border: 1px solid #e9eeea; border-radius: 20px; color: #48554a; background: #fff; text-align: left; font-size: 8px; transition: border .15s, background .15s; }
 .suggestion-list button:hover { border-color: #b6cfb2; background: #f7fbf5; }

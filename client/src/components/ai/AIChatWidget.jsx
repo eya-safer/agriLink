@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Bot, X, Send, Sparkles, Leaf, Sprout, ArrowUpRight, LoaderCircle } from "lucide-react";
 import { agrilinkImages } from "../../constants/images";
+import { api } from "../../services/api";
 
 const suggestions = [
   "Why are my tomato leaves yellow?",
@@ -9,14 +10,6 @@ const suggestions = [
   "What diseases affect olive trees?",
   "How can I improve my crop yield?"
 ];
-
-function answerFor(question) {
-  const text = question.toLowerCase();
-  if (text.includes("tomato") || text.includes("yellow")) return "Yellow tomato leaves can be caused by overwatering, nutrient imbalance, or early disease. Check that the soil drains well, then inspect whether the yellowing starts on older or newer leaves. A photo and your watering schedule can help narrow it down.";
-  if (text.includes("irrigat") || text.includes("water")) return "Water deeply near the root zone when the top few centimeters of soil feel dry. Early morning is usually best, and drip irrigation helps reduce evaporation. Adjust the schedule after checking soil moisture and the week’s forecast.";
-  if (text.includes("olive") || text.includes("disease")) return "Olive trees can be affected by peacock spot, verticillium wilt, and olive fruit fly. Look for leaf spots, wilting, or damaged fruit, and check several areas of the orchard. Share a clear photo and location for more tailored guidance.";
-  return "Start with a quick field check: note the crop stage, recent weather, soil moisture, and any visible changes. Small, regular observations help catch problems early. Tell me which crop and growing conditions you’re working with and I can suggest focused next steps.";
-}
 
 export default function AIChatWidget() {
   const navigate = useNavigate();
@@ -26,6 +19,7 @@ export default function AIChatWidget() {
   const [loading, setLoading] = useState(false);
   const listRef = useRef(null);
   const inputRef = useRef(null);
+  const [conversationId, setConversationId] = useState(null);
 
   useEffect(() => {
     const openChat = () => setOpen(true);
@@ -41,16 +35,58 @@ export default function AIChatWidget() {
     if (open) window.setTimeout(() => inputRef.current?.focus(), 200);
   }, [open]);
 
-  const sendMessage = (text = input) => {
+  useEffect(() => {
+    if (!open) return undefined;
+    const role = window.location.pathname.startsWith("/expert") ? "expert" : "farmer";
+    setConversationId(null);
+    setMessages([{ role: "assistant", text: role === "expert"
+      ? "Hello! Ask me about agricultural analysis and diagnostics."
+      : "Hello! 👋\nHow can I help you today?" }]);
+    api.get(`/${role}/agent/conversations`)
+      .then(({ data }) => {
+        const latest = data.data?.[0];
+        if (!latest) return undefined;
+        setConversationId(latest._id);
+        return api.get(`/${role}/agent/conversations/${latest._id}`);
+      })
+      .then((response) => {
+        if (!response?.data?.data?.messages) return;
+        const history = response.data.data.messages.map((message) => ({
+          role: message.senderRole === "ai" ? "assistant" : "user",
+          text: message.content,
+          sources: message.sources || []
+        }));
+        if (history.length) setMessages(history);
+      })
+      .catch(() => {});
+    return undefined;
+  }, [open]);
+
+  const sendMessage = async (text = input) => {
     const question = text.trim();
     if (!question || loading) return;
     setMessages((current) => [...current, { role: "user", text: question }]);
     setInput("");
     setLoading(true);
-    window.setTimeout(() => {
-      setMessages((current) => [...current, { role: "assistant", text: answerFor(question) }]);
+    const role = window.location.pathname.startsWith("/expert") ? "expert" : "farmer";
+    try {
+      const { data } = await api.post(`/${role}/agent/chat`, {
+        question,
+        ...(conversationId ? { conversationId } : {})
+      }, { timeout: 120000 });
+      setConversationId(data.data.conversationId);
+      setMessages((current) => [...current, {
+        role: "assistant",
+        text: data.data.answer,
+        sources: data.data.sources || []
+      }]);
+    } catch (requestError) {
+      const message = requestError.response?.data?.error?.message
+        || "Unable to contact AgriLink AI. Please try again.";
+      setMessages((current) => [...current, { role: "assistant", text: message, isError: true }]);
+    } finally {
       setLoading(false);
-    }, 850);
+    }
   };
 
   return (
@@ -67,7 +103,17 @@ export default function AIChatWidget() {
           <div className="chat-context"><Leaf size={13} /> Practical advice for your farm</div>
           {messages.map((message, index) => <div key={`${index}-${message.role}`} className={`chat-message ${message.role}`}>
             {message.role === "assistant" && <span className="message-avatar"><Sprout size={14} /></span>}
-            <div className="message-bubble">{message.text.split("\n").map((line, i) => <span key={i}>{line}</span>)}<small>{index === 0 ? "Just now" : "Now"}</small></div>
+            <div className={`message-bubble${message.isError ? " message-error" : ""}`}>
+              {message.text.split("\n").map((line, i) => <span key={i}>{line}</span>)}
+              {message.sources?.length > 0 && <div className="chat-sources">
+                <b>Sources</b>
+                {message.sources.map((source, sourceIndex) => <span key={`${source.title}-${sourceIndex}`}>
+                  {source.title}
+                  {source.page_start ? ` — p. ${source.page_start}${source.page_end && source.page_end !== source.page_start ? `-${source.page_end}` : ""}` : ""}
+                </span>)}
+              </div>}
+              <small>{index === 0 ? "Just now" : "Now"}</small>
+            </div>
           </div>)}
           {messages.length === 1 && <div className="suggestion-list">{suggestions.map((question) => <button key={question} onClick={() => sendMessage(question)}><span><Leaf size={13} /></span>{question}<ArrowUpRight size={13} /></button>)}</div>}
           {loading && <div className="chat-message assistant"><span className="message-avatar"><Sprout size={14} /></span><div className="typing-indicator"><i /><i /><i /></div></div>}

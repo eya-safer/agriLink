@@ -17,5 +17,6 @@ const recommendationSchema = new mongoose.Schema(
 );
 
 recommendationSchema.index({ farmerId: 1, createdAt: -1 });
+recommendationSchema.index({ expertId: 1, createdAt: -1 });
 
 export default mongoose.models.Recommendation || mongoose.model("Recommendation", recommendationSchema);

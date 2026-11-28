@@ -59,7 +59,7 @@ The crop, problem-report, expert-directory and consultation-request endpoints be
 | GET | `/api/farmer/experts` | optional `search`, `specialty` | Active expert accounts from `User` | `401`, `403` |
 | GET | `/api/farmer/consultations` | optional `status` | Farmer consultation list | `400`, `401`, `403` |
 | POST | `/api/farmer/consultations` | `{ expertId, problemId?, subject, description? }` | `201` consultation | `400`, `401`, `403`, `404` |
-| GET | `/api/farmer/recommendations` | optional `status`, `cropId` | Farmer recommendations | `401`, `403` |
+| GET | `/api/farmer/recommendations` | none | Published expert recommendations addressed to the authenticated farmer | `401`, `403` farmer |
 | GET | `/api/farmer/knowledge` | `q?`, `category?`, `crop?`, `limit?` | Accessible documents | `401`, `403` |
 
 ### Immediate implementation sequence
@@ -79,13 +79,13 @@ A crop linked to a problem or recommendation cannot be deleted; the API responds
 | GET | `/api/expert/problems` | optional `status`, `severity`, `search` | Assigned/available problems | `401`, `403` |
 | GET | `/api/expert/problems/:problemId` | `problemId` | Authorized problem + crop context | `401`, `403`, `404` |
 | PATCH | `/api/expert/problems/:problemId` | Allowed `{ status?, aiAnalysis?, assignedExpertId? }` | Updated problem | `400`, `401`, `403`, `404` |
-| GET | `/api/expert/consultations` | optional `status` | Expert consultation list | `401`, `403` |
+| GET | `/api/expert/consultations` | optional `status` | Consultations assigned to the authenticated expert, including farmer and related problem details | `400`, `401`, `403` expert |
 | GET | `/api/expert/consultations/:consultationId` | `consultationId` | Authorized consultation | `401`, `403`, `404` |
 | POST | `/api/expert/consultations/:consultationId/messages` | `{ content, attachments? }` | `201` consultation message | `400`, `401`, `403`, `404` |
 | PATCH | `/api/expert/consultations/:consultationId/complete` | none | Completed consultation | `400`, `401`, `403`, `404` |
-| GET | `/api/expert/recommendations` | optional `status`, `farmerId?` | Expert recommendations/drafts | `401`, `403` |
-| POST | `/api/expert/recommendations` | `{ farmerId, cropId?, problemId?, title, content, steps?, warnings?, status? }` | `201` recommendation | `400`, `401`, `403`, `404` |
-| PUT | `/api/expert/recommendations/:recommendationId` | Editable recommendation fields | Updated recommendation | `400`, `401`, `403`, `404` |
+| GET | `/api/expert/recommendations` | optional `status` | Recommendations authored by the authenticated expert | `400`, `401`, `403` expert |
+| POST | `/api/expert/recommendations` | `{ farmerId, cropId?, problemId?, title, content, steps?, warnings?, status? }` | `201` recommendation; default status is `published` | `400`, `401`, `403`, `404` |
+| PUT | `/api/expert/recommendations/:recommendationId` | Editable content, steps, warnings, status, crop, or problem fields | Updated recommendation authored by this expert | `400`, `401`, `403`, `404` |
 | GET | `/api/expert/profile` | none | Expert profile | `401`, `403` |
 | PUT | `/api/expert/profile` | Allowed expert-profile fields | Updated profile | `400`, `401`, `403` |
 

@@ -18,7 +18,14 @@ import {
   createConsultation,
   listConsultations
 } from "./consultations/consultationController.js";
+import { listRecommendations } from "./recommendations/recommendationController.js";
 import dashboardRouter from "./dashboard/dashboardRoutes.js";
+import {
+  chat,
+  deleteConversation,
+  getConversation,
+  listConversations
+} from "../agent/agentController.js";
 
 const router = Router();
 router.use("/dashboard", dashboardRouter);
@@ -37,5 +44,10 @@ router.get("/problems/:problemId", getProblem);
 router.get("/experts", listExperts);
 router.get("/consultations", listConsultations);
 router.post("/consultations", createConsultation);
+router.get("/recommendations", listRecommendations);
+router.post("/agent/chat", chat);
+router.get("/agent/conversations", listConversations);
+router.get("/agent/conversations/:conversationId", getConversation);
+router.delete("/agent/conversations/:conversationId", deleteConversation);
 
 export default router;

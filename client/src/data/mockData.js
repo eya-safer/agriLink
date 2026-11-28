@@ -1,6 +1,6 @@
 import {
   Sprout, TriangleAlert, UsersRound, Bot, BookOpen, ChartNoAxesColumnIncreasing,
-  ClipboardList, Stethoscope, MessageSquareText, Lightbulb
+  ClipboardList, MessageSquareText, Lightbulb
 } from "lucide-react";
 import { agrilinkImages } from "../constants/images";
 
@@ -15,7 +15,6 @@ export const farmerCards = [
 
 export const expertCards = [
   { title: "Consultation Requests", description: "Review farmers looking for your expertise.", action: "Review Requests", to: "/expert/requests", image: agrilinkImages.expert, Icon: ClipboardList, tone: "green" },
-  { title: "Problems to Analyze", description: "Help farmers identify crop issues.", action: "Analyze Problems", to: "/expert/problems", image: agrilinkImages.plant, Icon: Stethoscope, tone: "orange" },
   { title: "My Consultations", description: "Continue conversations with farmers.", action: "View Consultations", to: "/expert/consultations", image: agrilinkImages.tomatoes, Icon: MessageSquareText, tone: "green" },
   { title: "AI Assistant", description: "Research agricultural questions faster.", action: "Open Assistant", to: "/expert/ai", image: agrilinkImages.robot, Icon: Bot, tone: "green" },
   { title: "Recommendations", description: "Create practical advice for farmers.", action: "Manage Advice", to: "/expert/recommendations", image: agrilinkImages.wheat, Icon: Lightbulb, tone: "green" },
@@ -35,7 +34,25 @@ export const problems = [
 ];
 
 export const resources = [
-  { title: "A practical guide to healthy tomato crops", category: "Crop care", read: "8 min read", image: agrilinkImages.tomatoes },
-  { title: "Smarter irrigation for a changing climate", category: "Water management", read: "6 min read", image: agrilinkImages.plant },
-  { title: "Protecting olive trees from common pests", category: "Plant health", read: "10 min read", image: agrilinkImages.olive }
+  {
+    title: "A practical guide to healthy tomato crops",
+    category: "Crop care",
+    read: "8 min read",
+    image: agrilinkImages.tomatoes,
+    description: "Healthy tomato crops start with well-drained soil, steady watering, and balanced nutrition. Regularly inspect leaves, stems, and fruit for changes in color or growth so that signs of pests, disease, or water stress can be addressed early."
+  },
+  {
+    title: "Smarter irrigation for a changing climate",
+    category: "Water management",
+    read: "6 min read",
+    image: agrilinkImages.plant,
+    description: "Changing temperatures and rainfall make it important to adapt irrigation to crop needs and soil moisture. Checking the soil before watering, using efficient systems such as drip irrigation, and reducing evaporation with mulch can help conserve water while supporting steady crop growth."
+  },
+  {
+    title: "Protecting olive trees from common pests",
+    category: "Plant health",
+    read: "10 min read",
+    image: agrilinkImages.olive,
+    description: "Regular orchard monitoring helps identify olive pests before they cause widespread damage. Check leaves and fruit, use locally recommended monitoring methods, and combine good orchard sanitation with timely, integrated control measures suited to the pest and growing region."
+  }
 ];

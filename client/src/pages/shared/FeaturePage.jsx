@@ -39,9 +39,52 @@ function ProblemList({ query, onSelect }) {
   return <div className="table-card"><table><thead><tr><th>Problem</th><th>Crop</th><th>Reported</th><th>Priority</th><th>Status</th><th /></tr></thead><tbody>{filtered.map((item) => <tr key={item.id}><td><button className="table-title" onClick={() => onSelect(item)}>{item.title}<small>{item.id}</small></button></td><td>{item.crop}</td><td>{item.date}</td><td><StatusBadge>{item.priority}</StatusBadge></td><td><StatusBadge>{item.status}</StatusBadge></td><td><button className="table-action" onClick={() => onSelect(item)} aria-label="View details"><ArrowUpRight size={16} /></button></td></tr>)}</tbody></table>{filtered.length === 0 && <div className="empty-state"><Sprout size={24} /><b>No matching problems</b><span>Try another search term.</span></div>}</div>;
 }
 
-function ResourceList({ query }) {
-  const items = resources.filter((resource) => `${resource.title} ${resource.category}`.toLowerCase().includes(query.toLowerCase()));
-  return <div className="content-card-grid resource-grid">{items.map((resource) => <article key={resource.title} className="resource-card content-card"><ImageWithFallback src={resource.image} alt="" className="content-card-image" /><div className="content-card-body"><span className="resource-category"><BookOpen size={13} /> {resource.category}</span><h3>{resource.title}</h3><div className="card-meta"><span><Clock3 size={14} /> {resource.read}</span><button className="text-link" onClick={() => window.alert(`Opening: ${resource.title}`)}>Read guide <ArrowRight size={14} /></button></div></div></article>)}</div>;
+function ResourceList() {
+  const [selectedResource, setSelectedResource] = useState(null);
+  const items = resources;
+  return (
+    <>
+      {selectedResource && (
+        <article className="resource-detail content-card" id="resource-detail" aria-live="polite">
+          <div className="resource-detail-heading">
+            <div>
+              <span className="resource-category"><BookOpen size={13} /> {selectedResource.category}</span>
+              <h2>{selectedResource.title}</h2>
+            </div>
+            <button className="button button-outline small" onClick={() => setSelectedResource(null)}>
+              Close guide <X size={14} />
+            </button>
+          </div>
+          <p>{selectedResource.description}</p>
+        </article>
+      )}
+      <div className="content-card-grid resource-grid">
+        {items.map((resource) => (
+          <button
+            type="button"
+            key={resource.title}
+            className="resource-card content-card"
+            aria-pressed={selectedResource?.title === resource.title}
+            aria-controls={selectedResource?.title === resource.title ? "resource-detail" : undefined}
+            onClick={() => setSelectedResource((current) => current?.title === resource.title ? null : resource)}
+          >
+            <ImageWithFallback src={resource.image} alt="" className="content-card-image" />
+            <div className="content-card-body">
+              <span className="resource-category"><BookOpen size={13} /> {resource.category}</span>
+              <h3>{resource.title}</h3>
+              <div className="card-meta">
+                <span><Clock3 size={14} /> {resource.read}</span>
+                <span className="text-link">Read guide <ArrowRight size={14} /></span>
+              </div>
+            </div>
+          </button>
+        ))}
+        {items.length === 0 && (
+          <div className="empty-state"><BookOpen size={24} /><b>No matching guides</b><span>Try another search term.</span></div>
+        )}
+      </div>
+    </>
+  );
 }
 
 function RecommendationList({ role, onAction }) {
@@ -75,12 +118,12 @@ export default function FeaturePage({ role }) {
   const currentRecord = routeRecord;
   const displayTitle = currentRecord?.name || currentRecord?.title || page[0];
   const notify = (message) => { setToast(message); window.setTimeout(() => setToast(""), 3200); };
-  const filterable = ["crops", "problems", "experts", "knowledge"].includes(slug);
+  const filterable = ["crops", "problems", "experts"].includes(slug);
   const actionLabel = isDetail ? "" : slug === "crops" && role === "farmer" ? "Add a crop" : slug === "problems" && role === "farmer" ? "Report a problem" : "";
   const content = useMemo(() => {
     if (slug === "crops" && !isDetail) return <CropList onSelect={(crop) => navigate(`/farmer/crops/${crop.id}`)} />;
     if (slug === "problems" && !isDetail) return <ProblemList query={search} onSelect={(problem) => navigate(`/${role}/problems/${problem.id}`)} />;
-    if (slug === "knowledge") return <ResourceList query={search} />;
+    if (slug === "knowledge") return <ResourceList />;
     if (slug === "recommendations") return <RecommendationList role={role} onAction={notify} />;
     if (slug === "ai") return <div className="ai-page-card"><div className="ai-orb"><ImageWithFallback src={agrilinkImages.robot} alt="AgriLink AI assistant" /></div><div><span className="section-kicker">YOUR FARMING COMPANION</span><h2>Good questions grow better farms.</h2><p>Ask AgriLink AI about crop health, pests, irrigation, or anything else happening in your fields.</p><button className="button button-primary" onClick={() => window.dispatchEvent(new Event("agrilink:open-chat"))}><MessageCircle size={16} /> Start a conversation <ArrowRight size={15} /></button></div></div>;
     return <div className="detail-layout"><div className="detail-main content-card"><span className="section-kicker">FIELD RECORD</span><h2>{displayTitle}</h2><p>{currentRecord?.variety || currentRecord?.crop || "This record is ready for more details when your farm data is connected."}</p><div className="detail-highlight"><Sprout size={20} /><span>Keep monitoring and add observations to build a complete history for this season.</span></div><button className="button button-outline small" onClick={() => notify("A new observation has been added.")}>Add an observation <Plus size={14} /></button></div><div className="detail-side content-card"><span className="section-kicker">QUICK ACTIONS</span><h3>Need a second opinion?</h3><p>Connect with an agricultural specialist to discuss this record.</p><button className="button button-primary small" onClick={() => notify("Opening specialist recommendations.")}>Find an expert <ArrowRight size={14} /></button></div></div>;
